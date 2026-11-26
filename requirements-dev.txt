@@ -1,0 +1,4 @@
+# 本地开发 / CI 依赖，不会装进生产镜像
+-r requirements.txt
+pytest==8.3.4
+httpx==0.28.1   # fastapi.testclient 依赖

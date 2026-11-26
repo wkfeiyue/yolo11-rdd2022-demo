@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      # 用 python -m pytest 保证仓库根目录在 sys.path 上
+      - name: Run tests
+        run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t rdd-demo:ci .
+      # 真正把容器跑起来打一次 /health：
+      # Dockerfile 里的 COPY 路径写错、端口写错，都会在这一步暴露
+      - name: Smoke test container
+        run: |
+          docker run -d --name rdd -e PORT=10000 -p 10000:10000 rdd-demo:ci
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:10000/health > /dev/null 2>&1; then
+              echo "container healthy after ~$((i * 2))s"
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:10000/health
+          docker logs rdd
+          docker rm -f rdd

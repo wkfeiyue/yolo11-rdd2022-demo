@@ -1,0 +1,24 @@
+# Render Blueprint：把部署配置写进仓库，比在面板里手点更容易复现和回滚。
+# 用法：Render 控制台 → New → Blueprint → 选这个仓库。
+# 手动创建服务时，按下面这些值填面板即可。
+services:
+  - type: web
+    name: rdd-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    # Render 的健康检查只打这个路径。必须是一个廉价、不触发推理的端点，
+    # 否则 0.1 vCPU 上会被判定为 unhealthy。
+    healthCheckPath: /health
+    autoDeploy: true
+    # 想让「CI 过了才部署」就改成 autoDeployTrigger: checksPass
+    envVars:
+      # 端口不用配：Render 自动注入 PORT，Dockerfile 里读的是 ${PORT:-10000}
+      - key: MODEL_PATH
+        value: /app/best_sim.onnx
+      # 免费层只有 0.1 vCPU，线程开多了只有切换开销
+      - key: ORT_NUM_THREADS
+        value: "1"
+      # 单次上传体积上限（MB）
+      - key: MAX_UPLOAD_MB
+        value: "10"

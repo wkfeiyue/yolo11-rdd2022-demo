@@ -1,0 +1,29 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# ---------- IDE ----------
+# .idea 里是个人 IDE 配置，workspace.xml 还含本机绝对路径，绝对不能进仓库
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# ---------- 系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 日志与本地数据 ----------
+*.log
+# 注意：best_sim.onnx 必须入库（Render 构建时要用），不要加进这里

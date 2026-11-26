@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RDD2022 路面病害检测</title>
+  <style>
+    /* 样式尽量克制，重点是让图片和结果清晰可读，不做花哨动效 */
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #222;
+    }
+    h1 { font-size: 1.4rem; }
+    .row {
+      margin: 1rem 0;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    label { font-size: 0.9rem; }
+    canvas {
+      border: 1px solid #ddd;
+      max-width: 100%;        /* 窄屏时自动缩小，不撑破布局 */
+      display: block;
+    }
+    #result {
+      background: #f7f7f7;
+      padding: 0.8rem;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 1rem;
+      min-height: 2rem;
+    }
+    #conf-val { display: inline-block; width: 2.5rem; text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>RDD2022 路面病害检测</h1>
+  <p><strong>中文</strong> D00 纵向裂缝 / D10 横向裂缝 / D20 龟裂 / D40 坑洞</p>
+  <p><strong>日本語</strong> D00 縦ひび割れ / D10 横ひび割れ / D20 亀甲状ひび割れ / D40 ポットホール</p>
+  <p><strong>English</strong> D00 Longitudinal Crack / D10 Transverse Crack / D20 Alligator Crack / D40 Pothole</p>
+
+  <div class="row">
+    <input type="file" id="file-input" accept="image/*">
+    <label>
+      conf 阈值
+      <input type="range" id="conf" min="0.05" max="0.95" value="0.25" step="0.05">
+      <span id="conf-val">0.25</span>
+    </label>
+  </div>
+
+  <!-- 画布初始隐藏，选图后再按图片尺寸显示 -->
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <div id="result"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

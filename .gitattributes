@@ -1,0 +1,11 @@
+# 统一用 LF 入库：Windows 上的 CRLF 会让 Dockerfile 的 "\" 续行在某些
+# 构建环境下失效（Dockerfile 里 HEALTHCHECK 那条就是续行写法）。
+* text=auto eol=lf
+
+# 二进制文件不要做换行符转换，否则 ONNX 会被改坏
+*.onnx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary

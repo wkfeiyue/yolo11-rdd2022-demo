@@ -1,0 +1,17 @@
+# 只把运行需要的东西送进构建上下文：代码 + 模型 + requirements
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.git/
+.gitignore
+.gitattributes
+.github/
+.idea/
+.vscode/
+*.log
+*.md
+tests/
+requirements-dev.txt
+render.yaml

@@ -1,0 +1,11 @@
+# 生产依赖。
+# 全部锁定到具体版本：Render 每次部署都会重新 build，不锁版本等于每次开盲盒。
+# 这一组是互相兼容的 CPU 推理组合（Python 3.10 / 3.11 均可）。
+# 升级时请整体升级，并在本地跑一遍 `python -m pytest -q` 再提交。
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20   # FastAPI 接收 UploadFile 的必需依赖，不能漏
+
+onnxruntime==1.20.1        # CPU 版即可，免费层没有 GPU
+numpy==2.2.1
+pillow==11.1.0             # 图片解码
